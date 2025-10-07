@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>College CMS</h2>
+            <ul>
+                <li onclick="showTab('dashboard')">🏠 Dashboard</li>
+                <li onclick="showTab('students')">🎓 Students</li>
+                <li onclick="showTab('subjects')">📚 Subjects</li>
+                <li onclick="showTab('teachers')">👨‍🏫 Teachers</li>
+                <li onclick="showTab('attendance')">📅 Attendance</li>
+                <li onclick="showTab('exams')">📝 Exams</li>
+                <li onclick="showTab('fees')">💰 Fees</li>
+            </ul>
+        </aside>
+
+        <!-- Main content -->
+        <main class="content">
+
+            <!-- Dashboard -->
+            <div id="dashboard" class="tab-card card">
+                <h2>Welcome to College Management System 🎓</h2>
+                <p>Manage your college efficiently. Select a module from the sidebar.</p>
+
+                <!-- Summary cards -->
+                <div class="dashboard-cards">
+                    <div class="dash-card" id="dash-students">🎓 Students: <span>0</span></div>
+                    <div class="dash-card" id="dash-teachers">👨‍🏫 Teachers: <span>0</span></div>
+                    <div class="dash-card" id="dash-subjects">📚 Subjects: <span>0</span></div>
+                    <div class="dash-card" id="dash-exams">📝 Exams: <span>0</span></div>
+                    <div class="dash-card" id="dash-attendance">📅 Attendance: <span>0</span></div>
+                    <div class="dash-card" id="dash-fees">💰 Fees: <span>0</span></div>
+                </div>
+
+                <!-- Quick links -->
+                <div class="dashboard-links">
+                    <button onclick="showTab('students')">Go to Students</button>
+                    <button onclick="showTab('teachers')">Go to Teachers</button>
+                    <button onclick="showTab('subjects')">Go to Subjects</button>
+                </div>
+            </div>
+
+            <!-- Students -->
+            <div id="students" class="tab-card card">
+                <h2>Student Management</h2>
+                <form id="studentForm" class="form">
+                    <input type="text" id="studentName" placeholder="Student Name" required>
+                    <input type="text" id="studentRoll" placeholder="Roll No." required>
+                    <button type="submit">Add Student</button>
+                </form>
+                <table id="studentTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Roll No.</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- Subjects -->
+            <div id="subjects" class="tab-card card">
+                <h2>Subject Management</h2>
+                <form id="subjectForm" class="form">
+                    <input type="text" id="subjectName" placeholder="Subject Name" required>
+                    <input type="text" id="subjectCode" placeholder="Subject Code" required>
+                    <button type="submit">Add Subject</button>
+                </form>
+                <table id="subjectTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Code</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- Teachers -->
+            <div id="teachers" class="tab-card card">
+                <h2>Teacher Management</h2>
+                <form id="teacherForm" class="form">
+                    <input type="text" id="teacherName" placeholder="Teacher Name" required>
+                    <input type="text" id="teacherDept" placeholder="Department" required>
+                    <button type="submit">Add Teacher</button>
+                </form>
+                <table id="teacherTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- Attendance -->
+            <div id="attendance" class="tab-card card">
+                <h2>Attendance Management</h2>
+                <form id="attendanceForm" class="form">
+                    <input type="text" id="attStudent" placeholder="Student Name" required>
+                    <input type="date" id="attDate" required>
+                    <select id="attStatus">
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                    </select>
+                    <button type="submit">Add Attendance</button>
+                </form>
+                <table id="attendanceTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- Exams -->
+            <div id="exams" class="tab-card card">
+                <h2>Exam Management</h2>
+                <form id="examForm" class="form">
+                    <input type="text" id="examName" placeholder="Exam Name" required>
+                    <input type="text" id="examSubject" placeholder="Subject" required>
+                    <input type="number" id="examMarks" placeholder="Marks" required>
+                    <button type="submit">Add Exam</button>
+                </form>
+                <table id="examTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Exam</th>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- Fees -->
+            <div id="fees" class="tab-card card">
+                <h2>Fees Management</h2>
+                <form id="feesForm" class="form">
+                    <input type="text" id="feeStudent" placeholder="Student Name" required>
+                    <input type="number" id="feeAmount" placeholder="Amount" required>
+                    <button type="submit">Add Fee</button>
+                </form>
+                <table id="feesTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
